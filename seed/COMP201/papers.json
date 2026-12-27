@@ -1,0 +1,46 @@
+[
+  {
+    "id": "demo-comp201-paper",
+    "title": "Demo mock exam",
+    "minutes": 5,
+    "note": "Two original questions. Submit to see the worked solutions.",
+    "items": [
+      {
+        "id": "demo-comp201-05",
+        "tags": [
+          "Acceptance testing"
+        ],
+        "prompt": "A community studio promises that a confirmed reservation appears on the foyer list within 20 seconds. Which test directly checks the promise?",
+        "options": [
+          "Inspect the database migration.",
+          "Time the interval from confirmation to appearance on the actual foyer list.",
+          "Confirm the foyer list sorts by room name."
+        ],
+        "answer": [
+          1
+        ],
+        "solution": "Measure the promised elapsed time between the two observable events.",
+        "label": "Q1",
+        "marks": 1,
+        "title": "",
+        "lecture": "Mock",
+        "difficulty": 2,
+        "source": "Original example"
+      },
+      {
+        "id": "demo-comp201-06",
+        "tags": [
+          "State models"
+        ],
+        "prompt": "A request is queued while the scanner is busy. When the scanner becomes available, the request may start once. Describe a test that would expose duplicate starts.",
+        "solution": "Queue a single request while busy, then deliver two ready events close together. Count actual starts for its identifier and require exactly one.",
+        "label": "Q2",
+        "marks": 1,
+        "title": "",
+        "lecture": "Mock",
+        "difficulty": 2,
+        "source": "Original example"
+      }
+    ]
+  }
+]

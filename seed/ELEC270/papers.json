@@ -1,0 +1,50 @@
+[
+  {
+    "id": "demo-elec270-paper",
+    "title": "Demo mock exam",
+    "minutes": 5,
+    "note": "Two original questions. Submit to see the worked solutions.",
+    "items": [
+      {
+        "id": "demo-elec270-05",
+        "tags": [
+          "Convolution"
+        ],
+        "prompt": "Let $x[0]=2$, $x[1]=3$, $h[0]=1$ and $h[1]=4$. All other values are zero. Then $(x*h)[1]=$ {{blank:a}}.",
+        "blanks": [
+          {
+            "id": "a",
+            "options": [
+              "3",
+              "8",
+              "11",
+              "12"
+            ],
+            "answer": 2
+          }
+        ],
+        "solution": "The terms are $x[0]h[1]$ and $x[1]h[0]$. Their sum is $2(4)+3(1)=11$.",
+        "label": "Q1",
+        "marks": 1,
+        "title": "",
+        "lecture": "Mock",
+        "difficulty": 2,
+        "source": "Original example"
+      },
+      {
+        "id": "demo-elec270-06",
+        "tags": [
+          "Sampling"
+        ],
+        "prompt": "An analogue measurement signal is bandlimited to 580 Hz. Explain whether sampling at 1 kHz meets the Nyquist criterion, and give an example of a rate that does.",
+        "solution": "The Nyquist rate is 1,160 Hz. The rate of 1,000 samples/s is below it, so a frequency component can alias. A rate of 1,500 samples/s exceeds the Nyquist rate.",
+        "label": "Q2",
+        "marks": 1,
+        "title": "",
+        "lecture": "Mock",
+        "difficulty": 2,
+        "source": "Original example"
+      }
+    ]
+  }
+]

@@ -1,167 +1,109 @@
+![STEM Study Vault: lectures, practice and mock exams in one place](assets/cover.jpg)
+
+[中文说明](README.zh-CN.md) · [Run it](#run-it) · [Add a course](#add-your-own-course) · [Put it online](#put-it-online)
+
 # STEM Study Vault
 
-**把本地课件、习题和试卷，变成适合自己理解、练习和复习的 Obsidian 知识库。**
+A self-hosted study desk for technical courses. Each lecture page holds the notes, the videos and the questions that belong to it, so you can read an idea and test it on the same page. Timed mock exams and a progress view use the same question bank.
 
-面向理工科及其他定量课程学生的 Codex skill。默认把资料写成**可作为主教材自学的讲义**：保留原课件中的实质内容，连贯解释概念、原因和联系，展开关键推导，并安排独立练习。后续可以加入新课件、补充薄弱概念，或根据自己的做题反馈调整复习路线。
+I built it for my own modules at Liverpool. This public edition shares the reading, practice and exam code of my private version, with small original courses in place of university material.
 
-[English](README.en.md) · [查看完整学习示例](examples/demo-vault/Lessons/01%20RC%20charging.md) · [检查范围](VALIDATION.md)
+![A lecture on convolution with formulas, a worked echo example and a practice card in the text](docs/images/lecture.jpg)
 
-## 本地学习应用：无需私人资料即可演示
+## What it does
 
-仓库包含两部分：**Skill** 帮你把自己的资料建成 Obsidian 讲义；**Study Studio** 提供可以直接运行的学习网页，包含 React 前端、FastAPI 后端、SQLite 数据库与自动检查。
+| Part | Details |
+| --- | --- |
+| **Read** | Markdown notes with LaTeX formulas, tables, callouts and checkboxes that save. Practice cards sit inside the text, right after the idea they test. |
+| **Practise** | Single and multiple choice, fill-in blanks and open questions. Search by text or topic, bookmark, and retry only what you missed. |
+| **Sit a mock** | The server sets the deadline and withholds answers and solutions until you submit. Drafts save as you type and carry over to another device. |
+| **Review** | First-try accuracy kept apart from the latest try, weak topics, and progress for each lecture. |
+| **Edit** | Change notes and questions in the browser. If another device changed the same page first, the save is refused and nothing is overwritten. |
 
-Study Studio 已支持 **ELEC270、COMP201、COMP207**，在左侧顶部切换课程。每课提供三个原创入门主题，覆盖诊断、不同讲法、文字/照片作答、答案判据、草稿和学习记录；界面、原创题目与演示讲义支持简体中文/English。
+| ![A boundary-value question answered correctly, with the solution below](docs/images/practice.jpg) | ![A mock exam with four minutes left on the server clock](docs/images/mock.jpg) |
+| :--- | :--- |
+| Practice with the solution shown after answering | A timed mock exam |
 
-**新增图像处理探索单元**：在 ELEC270 选择「探索图像处理」，从噪声与细节的取舍开始，亲手操作图像，按需补讲卷积、欧拉公式与频率，并完成双语练习。无需私人资料或模型密钥。见[中英更新说明](docs/releases/2026-10-19-image-processing.md)。
+## Run it
 
-**第一次体验：**安装 Python（推荐3.12）与 Node.js（推荐22.12+），下载仓库后进入 `apps/study-studio`，运行：
-
-```sh
-python3 start.py --demo
-```
-
-Windows 使用 `py -3 start.py --demo`；也可双击 macOS 的 `demo.command` 或 Windows 的 `demo.cmd`。浏览器打开 `http://127.0.0.1:5177/`，创建自己的本机账号即可开始。首次安装需要联网下载依赖；不需要作者的课件、Obsidian、模型密钥或云端账户。
-
-[完整安装、使用与导入说明](apps/study-studio/README.md) · [English setup](apps/study-studio/GETTING_STARTED.en.md)
-
-演示使用独立数据目录并关闭AI调用。普通本地版可接入自己的资料与可选模型密钥；私人知识库、学校课件、账号数据库、照片、学习记录与密钥均不在公开仓库中。自动检查目前限于九个入门主题，不代表整门课的考核覆盖，也不支持上传任意课程后自动生成完整教学系统。下方是独立的 Skill 安装与使用说明。
-
-## 阅读体验与练习递进
-
-讲义要求把必要的符号、条件、数据和图示放在阅读位置，用连贯解释和中间状态帮助读者跟上推理。必要时嵌入清晰的课件截图，注明来源并说明应该看哪里。练习围绕同一能力，从有支持的尝试逐步走向独立推理、条件变化和综合应用；递进依据是思考要求，而不是统一题量或更大的数字。见 [原创讲解与练习衔接示例](skills/stem-study-vault/references/reading-and-practice-example.md)。
-
-## 可跳过的诊断与持续调整
-
-首次建库可以先做当前单元的简短诊断，也可以跳过，直接开始学习。Skill 会从实际作答中观察局部基础、概念与表示转换、对提示的反应、独立迁移与保持、自我判断与方法，以及目标与学习条件；未观察到的部分保持未知，不输出学习能力总分或固定的“图像型学生”标签。
-
-诊断要落实到讲义和练习的变化：在哪里补基础、哪一步展开、如何逐渐撤去提示，以及用什么新题复查。看过答案后的同题改正不算独立完成，尚未作答的延迟题不算记住了。没有诊断记录的旧知识库仍可正常使用。
-
-查看 [三个原创学科示例](examples/diagnosis/README.md)：信号表示、需求分析、关系数据库，分别对应 ELEC270、COMP201、COMP207 的试点方向。示例作答为模拟数据，不是实测学习效果。这里借鉴 [女娲的策略提炼方法](skills/stem-study-vault/references/strategy-extraction.md)，将经验整理为有适用条件的教学策略，无需额外安装 Nuwa。
-
-可以这样提出学习请求：
-
-```text
-先用当前单元的几道短题了解我卡在哪里，允许我跳过。
-根据我的实际作答调整讲义，讲清关键推理，再给未见过的新题复查。
-不要根据偏好把我分成固定类型；把还不知道的情况如实保留。
-```
-
-需要跨会话保留作答时，可使用可选的 [学习记录](skills/stem-study-vault/references/learning-records.md)。学生无需编辑 JSON；附带的只读检查器核对结构和证据引用，不自动评分或证明教学有效。
-
-## 本次修订：从提纲到主教材
-
-2026-09-22 的修订针对整门课试用中出现的内容遗漏、讲解过简和碎片化表达。新版增加了三项具体要求：
-
-- **按实质内容核对来源**：概念、适用条件、推导、图表、不同类型的例题和子问都有去向；不能用一个同名标题宣称已经覆盖。
-- **把推理写出来**：解释为什么建立这个模型、为什么可以这样变形，以及结果意味着什么。数学公式使用正常的 LaTeX 排版。
-- **整门课分批写完整**：按前置关系完成有教学深度的单元，记录已完成与待完成范围，不能为了“整门课一次交付”把各章压成摘要。
-
-可以先看 [教材级讲解样章](skills/stem-study-vault/references/teaching-standard.md)。它用普通需求、补偿需求与 Hicks 分解展示所要求的解释深度；这是原创方法示例，实际课程仍以使用者提供的资料为内容依据。篇幅与题数没有统一配额，质量要看具体内容是否被讲通。另有一次 [独立生成试跑记录](tests/results/2026-09-22-forward-test.md)：用三讲原创资料检查真实产出，记录观察结果与适用限制。
-
-## 你会得到什么
-
-- **一条能走下去的学习路线**：先解决什么问题、需要哪些基础、接下来练什么。
-- **能跟着理解的讲解**：解释符号、条件与推导依据，必要时补足前置知识。
-- **定位到知识点的视频补充**：在相关小节提供带起点的视频链接、建议观看区间、观看重点与返回入口；标明课程差异、语言和未核实部分。见[配套视频规则](skills/stem-study-vault/references/video-companions.md)。这属于 Skill 的内容编写流程，不代表辅助脚本新增视频提取或网页自动同步。
-- **有出处的练习**：原题、改编题和自拟题分清楚；提示和解答默认折叠。
-- **属于自己的积累**：保留个人笔记和学习记录，新增资料时更新受影响的内容。
-- **可检查的知识库**：知识点和题目去向有记录，能检查链接和受保护文件的变化。
-
-知识库的价值需要通过实际学习来检验。项目提供工具和工作方法；目前没有关于提分或节省时间的实测结论。
-
-## 开始前
-
-准备能读取本地文件的 Codex 环境，以及你的课程资料文件夹。使用 Obsidian 阅读生成的知识库，无需社区插件。辅助脚本需要 Python 3.9+；PDF/PPTX 提取的可选依赖可由 Codex 按需要配置。无需为本项目另配模型 API key。
-
-首版输入以 PDF、PPTX、Markdown、TXT 为主。扫描件、手写页和图片需要环境中可用的视觉阅读或 OCR；旧版 `.ppt`、视频、网页接收和学校账户接入没有包含在自动提取工具中。材料不齐时仍可建出有明确范围的内容，不会假称完整覆盖课程。
-
-## 安装
-
-在 Codex 中发送：
-
-```text
-请使用 $skill-installer，从 https://github.com/sh1ranY/stem-study-vault
-安装 skills/stem-study-vault 目录中的 skill。
-```
-
-也可以下载本仓库，将 `skills/stem-study-vault` 整个文件夹复制到用户级的 `~/.agents/skills/`，最终应存在 `~/.agents/skills/stem-study-vault/SKILL.md`。Windows 中 `~` 指你的用户主目录。若未出现，重启 Codex。
-
-安装位置与调用方式依据 [OpenAI 官方技能文档](https://learn.chatgpt.com/docs/build-skills)。不同宿主版本可能采用不同技能管理入口；优先让内置 `$skill-installer` 处理。此仓库是独立 skill，尚未发布到插件目录。
-
-## 第一次建库
-
-安装后，修改下面的路径并发送给 Codex：
-
-```text
-使用 $stem-study-vault，帮我建立“电路基础”的 Obsidian 知识库。
-资料在：/我的课程资料/电路基础
-目标在：/我的知识库
-我想系统学懂并能独立做题，学过微积分但比较生疏。
-请用中文解释，保留英文术语。
-已有的个人笔记请保留。先做一个可学习的单元，根据反馈再推进。
-```
-
-不用一次想清楚所有设置。Codex 会先查看资料，再询问真正缺少的信息；也可以要求直接完成资料范围明确的小课程。整门课程通常按批次推进，建设进度会保留下来，方便下一次继续。每批会把原资料中的内容与讲义正文逐项对照；尚未完成的部分保留待办状态，不算作已经讲授。
-
-完成后，在 Obsidian 中打开目标文件夹作为知识库；如果目标已经是现有知识库，直接进入新课程的 `Course.md` 或相应课程首页。开始读一节，尝试一道题，再展开解答。目录可以适应你的现有结构。
-
-## 先看一个无需自带课件的示例
-
-下载本仓库后，在 Obsidian 中把 `examples/demo-vault` 作为知识库打开，从 `Start.md` 开始。它包含原创 RC 电路资料、完整推导、参数变化练习、非零初始条件迁移，以及知识和题目映射。
-
-想试着从原始资料重新建一次，可以对 Codex 说：
-
-```text
-使用 $stem-study-vault，读取这个仓库的 examples/demo-vault/Sources/Original。
-在仓库外的新文件夹创建一份 RC 电路学习知识库。
-我学过导数，但对积分比较生疏。请用中文解释，安排折叠提示和解答。
-不要修改演示文件，也不要把现成演示讲义直接复制过去。
-```
-
-示例仅是一份微型课程，所有内容均为项目原创，不是任何大学的官方课件或真题。GitHub 本身不会完整呈现 Obsidian 的 wiki 链接和折叠 callout；请用 Obsidian 阅读。
-
-## 学起来之后
-
-```text
-我新增了一份讲义，请更新相关内容，并保留我的个人笔记。
-```
-
-```text
-这是我做这道题的过程。请找出我最先理解错的地方，再给一道变式。
-```
-
-```text
-我还有两周复习。请根据我的错题和已有资料安排复习，保留这份试卷不拆题，留作模拟。
-```
-
-默认采用系统学习路线，也可以切换为考试复习。往年试卷用于训练和理解题型，不被用来保证未来考点。只有课件时会明确标注补充练习；只有试卷时会说明课程覆盖未知。
-
-## 内容与隐私边界
-
-辅助脚本在本地运行，不主动联网或上传材料；Codex 读取资料仍使用你的 Codex 服务环境，因此不能理解为模型处理完全离线。使用前遵守你所在课程和环境的数据使用要求。
-
-建库不包含公开发布你的课程资料或个人笔记。MIT 许可证覆盖本仓库的代码、文档与原创示例；你自己的课件、试卷和笔记不会因为使用此 skill 而改变原有权利归属。公开示例请只提交原创或有权再分发的材料。
-
-## 工具与贡献
-
-日常可以让 Codex 调用工具，无需手工操作。需要开发或验证时，在仓库根目录运行：
+You need Node.js 24. No account or API key is required.
 
 ```sh
-python3 -m pip install -r skills/stem-study-vault/scripts/requirements-extract.txt
-python3 -m unittest discover -s tests -v
-python3 skills/stem-study-vault/scripts/vault_tools.py check --vault examples/demo-vault
+npm ci
+npm run db:init
+cp .dev.vars.example .dev.vars
+npm run dev
 ```
 
-建议把依赖装入虚拟环境。未安装提取依赖时，PDF/PPTX 集成测试会跳过，不能据此声称提取功能已经验证。详见 [工具说明](skills/stem-study-vault/references/tools.md)。
+In a second terminal, load the demo courses and open [localhost:5173](http://localhost:5173/):
 
-欢迎提交能复现的使用反馈：输入材料的类型、预期学习任务、实际卡住的步骤，以及脱敏后的最小示例。改动脚本时运行相关测试；改动教学流程时用 [行为评估场景](tests/behavioral-evaluation.md) 和 [教学内容验收表](tests/teaching-rubric.md) 检查实际输出。请勿把私人课程资料直接放进 issue 或 PR。
+```sh
+npm run seed
+```
 
-许可证：[MIT](LICENSE)。
+The demo has three short courses in software engineering, databases, and signals and systems: 12 lectures, 12 practice questions and three mock exams, all original. The interface is in English. `HUB_LANG=zh npm run dev` switches it to Chinese.
 
-## Optional formula checker / 可选公式检查
+## How it is built
 
-A read-only KaTeX syntax checker is now included. See [usage and limitations](skills/stem-study-vault/references/tools.md#optional-formula-syntax-check). Run `npm ci`, `npm run check:math` and `npm run test:math` from this repository.
+```mermaid
+flowchart LR
+    A["React app<br/>notes, practice, exams"] -->|"JSON API"| B["Cloudflare Worker<br/>Hono"]
+    B --> C[("D1 (SQLite)<br/>notes, questions, attempts")]
+    D["seed/<br/>Markdown + JSON"] -->|npm run seed| B
+```
 
-## Signals and systems lab / 信号与系统实验
+| Path | Contents |
+| --- | --- |
+| [`src/`](src) | The React interface. Each file in `src/views/` is one page. |
+| [`worker/`](worker) | The API, server-side exam rules and the single-user login |
+| [`migrations/`](migrations) | The database schema |
+| [`seed/`](seed) | The demo courses |
+| [`locales/`](locales) | English text, applied to the Chinese source when the app is built |
 
-[Standalone numerical lab](examples/signals-lab/README.md): Fourier transforms, Parseval energy, convolution and sampling aliasing, with runnable checks and plots.
+Every answer is stored as its own row, so accuracy and progress are always computed from the full history.
+
+## Add your own course
+
+Copy a folder in `seed/`, for example `seed/ELEC270`, and edit four things:
+
+1. `course.json`: the code, name and order
+2. `L01.md`, `L02.md` and so on: a `# Title` line followed by the notes
+3. `questions.json`: each question names the lecture it belongs to
+4. `papers.json`: mock exams with a time limit in minutes
+
+Then run `npm run seed`. It adds new content and keeps edits made in the browser. `npm run seed -- --replace` overwrites them with your files. To place a practice card inside the notes, list the question IDs:
+
+```markdown
+> [!practice] Convolve with an impulse
+> - demo-elec270-02 | Treat the delay and the gain separately.
+```
+
+## Put it online
+
+The app runs on Cloudflare Workers with one password for one person.
+
+```sh
+npx wrangler d1 create study_hub        # copy the database_id into wrangler.jsonc
+npm run db:init:remote
+npx wrangler secret put LOGIN_PASSWORD
+npx wrangler secret put SESSION_SECRET  # any long random string
+npm run deploy
+```
+
+Until a password is set, every page redirects to the login screen and the API returns 401. Five wrong passwords lock an address for 15 minutes. Check that you are allowed to upload your course files before adding them.
+
+## Checks and limits
+
+`npm test` checks the demo answers, the links between notes and questions, blank marking and the English text. Reading, answering, a mock exam and the progress page were also checked in desktop Chrome, and a lecture page at phone width.
+
+- Open questions are marked by the reader.
+- There is one user per deployment and no sharing between students.
+- I have not measured whether it improves grades.
+
+## Earlier version
+
+Until December 2026 this repository held a Codex skill that wrote Obsidian notes, together with a separate app called Study Studio. Both remain available under the [`obsidian-skill` tag](https://github.com/sh1ranY/stem-study-vault/tree/obsidian-skill).
+
+## License
+
+[MIT](LICENSE). This is a student project by [Peixuan Yang](https://github.com/sh1ranY), developed with AI assistance.

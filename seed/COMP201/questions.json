@@ -1,0 +1,74 @@
+[
+  {
+    "id": "demo-comp201-01",
+    "unit": "L01",
+    "title": "Requirement or design decision?",
+    "tags": [
+      "Requirements"
+    ],
+    "difficulty": 2,
+    "prompt": "A studio needs visitors to reserve an editing booth. Which statement is an observable system requirement?",
+    "solution": "The user can verify whether an overlapping booking is rejected. Component counts and table names describe implementation choices.",
+    "source": "Original example",
+    "options": [
+      "The reservation page uses three React components.",
+      "The system rejects a reservation when the booth is occupied in that time slot.",
+      "The database table is named `slots`."
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "id": "demo-comp201-02",
+    "unit": "L02",
+    "title": "Reach the invalid-code branch",
+    "tags": [
+      "Control-flow testing"
+    ],
+    "difficulty": 2,
+    "prompt": "A parcel kiosk checks whether the door is shut, then whether the code is valid. An open door ends the interaction before the code is checked. Which case executes the invalid-code branch?",
+    "solution": "The door must be shut to reach the second check. An invalid code then takes the requested branch.",
+    "source": "Original example",
+    "options": [
+      "Open door, invalid code",
+      "Shut door, valid code",
+      "Shut door, invalid code"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "id": "demo-comp201-03",
+    "unit": "L03",
+    "title": "State an invariant for renewal",
+    "tags": [
+      "State models"
+    ],
+    "difficulty": 2,
+    "prompt": "A studio pass can be Active, Paused or Expired. It may be renewed only while Expired. Give one state invariant relating renewal to the source state and explain how you would check it.",
+    "solution": "For each transition labelled *renew*, the source state must be **Expired**. Record the source state with every transition, then attempt renewal from Active and Paused and confirm that both are refused and leave the state unchanged.",
+    "source": "Original example"
+  },
+  {
+    "id": "demo-comp201-04",
+    "unit": "L04",
+    "title": "Pick the boundary inputs",
+    "tags": [
+      "Test design"
+    ],
+    "difficulty": 2,
+    "prompt": "A print counter accepts integer requests from 2 to 12 sheets inclusive. Which inputs cover both boundaries and the nearest invalid value outside each one?",
+    "solution": "The smallest allowed value is 2 and the largest is 12. Their adjacent invalid values are 1 and 13.",
+    "source": "Original example",
+    "options": [
+      "2, 12",
+      "1, 2, 12, 13",
+      "1, 3, 11, 13"
+    ],
+    "answer": [
+      1
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "demo-comp207-01",
+    "unit": "L01",
+    "title": "Selection, projection or both?",
+    "tags": [
+      "Relational model"
+    ],
+    "difficulty": 2,
+    "prompt": "For `Lens(lens_id, focal_mm)`, a query returns only `lens_id` for rows where `focal_mm >= 85`. Which operations does it combine?",
+    "solution": "The predicate selects which tuples remain. Returning only `lens_id` projects onto a single attribute.",
+    "source": "Original example",
+    "options": [
+      "Row selection and column projection",
+      "Projection only",
+      "Union and row selection"
+    ],
+    "answer": [
+      0
+    ]
+  },
+  {
+    "id": "demo-comp207-02",
+    "unit": "L02",
+    "title": "Count the groups",
+    "tags": [
+      "SQL"
+    ],
+    "difficulty": 2,
+    "prompt": "Table `BoothUse(booth)` has the values A, A, B and B in four rows. `SELECT booth, COUNT(*) FROM BoothUse GROUP BY booth` returns {{blank:a}} rows.",
+    "solution": "There are two distinct grouping values, so the query returns one row for each, with a count of 2.",
+    "source": "Original example",
+    "blanks": [
+      {
+        "id": "a",
+        "options": [
+          "1",
+          "2",
+          "4"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "demo-comp207-03",
+    "unit": "L03",
+    "title": "Name the read anomaly",
+    "tags": [
+      "Transactions"
+    ],
+    "difficulty": 2,
+    "prompt": "A transaction reads the same existing inventory row twice. Between reads, another transaction updates that row and commits. The first transaction sees a different quantity. Name the anomaly and describe what changed.",
+    "solution": "This is a **non-repeatable read**. The same existing row was read twice and a committed update changed its value between the reads.",
+    "source": "Original example"
+  },
+  {
+    "id": "demo-comp207-04",
+    "unit": "L04",
+    "title": "Which insert is rejected?",
+    "tags": [
+      "Integrity constraints"
+    ],
+    "difficulty": 2,
+    "prompt": "Table `Visit` has a non-null foreign key `room_id` referencing `Room(id)`. Which insert must be rejected when only rooms 6 and 8 exist?",
+    "solution": "No referenced `Room` row has `id = 9`, so the new visit would violate the foreign key.",
+    "source": "Original example",
+    "options": [
+      "Visit with room_id 6",
+      "Visit with room_id 8",
+      "Visit with room_id 9"
+    ],
+    "answer": [
+      2
+    ]
+  }
+]

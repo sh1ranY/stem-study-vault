@@ -1,11 +1,7 @@
-__pycache__/
-*.py[cod]
-.venv/
-.DS_Store
-.obsidian/
-.pytest_cache/
-dist/
-.env
-.env.*
-
 node_modules/
+dist/
+.wrangler/
+.dev.vars
+public/media/
+.DS_Store
+*.tsbuildinfo

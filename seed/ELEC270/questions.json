@@ -1,0 +1,80 @@
+[
+  {
+    "id": "demo-elec270-01",
+    "unit": "L01",
+    "title": "Read a sample after a shift",
+    "tags": [
+      "Signal operations"
+    ],
+    "difficulty": 2,
+    "prompt": "Let $x[0]=2$, $x[1]=7$ and $x[n]=0$ otherwise. If $y[n]=x[n-2]$, then $y[3]=$ {{blank:a}}.",
+    "solution": "Substitute $n=3$ to obtain $y[3]=x[1]=7$.",
+    "source": "Original example",
+    "blanks": [
+      {
+        "id": "a",
+        "options": [
+          "0",
+          "2",
+          "7"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "demo-elec270-02",
+    "unit": "L02",
+    "title": "Convolve with a scaled impulse",
+    "tags": [
+      "Convolution"
+    ],
+    "difficulty": 2,
+    "prompt": "For $h[n]=3\\delta[n-2]$, which output follows from convolving $x[n]$ with $h[n]$?",
+    "solution": "Convolution with $\\delta[n-2]$ delays the signal by two samples, and the coefficient multiplies the result by three.",
+    "source": "Original example",
+    "options": [
+      "$3x[n-2]$",
+      "$x[n-2]+3$",
+      "$3x[n+2]$"
+    ],
+    "answer": [
+      0
+    ]
+  },
+  {
+    "id": "demo-elec270-03",
+    "unit": "L03",
+    "title": "Is this system causal?",
+    "tags": [
+      "System properties"
+    ],
+    "difficulty": 2,
+    "prompt": "A discrete-time system outputs $y[n]=x[n]+x[n+1]$. Is the system causal? Justify your answer using the samples needed to evaluate $y[4]$.",
+    "solution": "It is noncausal because $y[4]$ depends on the future input sample $x[5]$.",
+    "source": "Original example"
+  },
+  {
+    "id": "demo-elec270-04",
+    "unit": "L04",
+    "title": "Find the fundamental period",
+    "tags": [
+      "Periodicity"
+    ],
+    "difficulty": 2,
+    "prompt": "The fundamental period of $x[n]=\\cos(2\\pi n/9)$ is {{blank:a}} samples.",
+    "solution": "The phase changes by $2\\pi$ after 9 samples. No smaller positive integer shift repeats the full cosine sequence.",
+    "source": "Original example",
+    "blanks": [
+      {
+        "id": "a",
+        "options": [
+          "4.5",
+          "9",
+          "18"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+]

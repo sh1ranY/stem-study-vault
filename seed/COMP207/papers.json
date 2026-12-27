@@ -1,0 +1,49 @@
+[
+  {
+    "id": "demo-comp207-paper",
+    "title": "Demo mock exam",
+    "minutes": 5,
+    "note": "Two original questions. Submit to see the worked solutions.",
+    "items": [
+      {
+        "id": "demo-comp207-05",
+        "tags": [
+          "SQL"
+        ],
+        "prompt": "A three-row table has `length_mm` values 15, NULL and 22. `COUNT(length_mm)` returns {{blank:a}}.",
+        "blanks": [
+          {
+            "id": "a",
+            "options": [
+              "2",
+              "3",
+              "37"
+            ],
+            "answer": 0
+          }
+        ],
+        "solution": "`COUNT` applied to a column counts its non-null values, which are 15 and 22.",
+        "label": "Q1",
+        "marks": 1,
+        "title": "",
+        "lecture": "Mock",
+        "difficulty": 2,
+        "source": "Original example"
+      },
+      {
+        "id": "demo-comp207-06",
+        "tags": [
+          "SQL"
+        ],
+        "prompt": "Explain how to query each row of `Room(id)` with the number of matching rows in `Visit(id, room_id)`, including rooms with no visits.",
+        "solution": "Start with `Room LEFT JOIN Visit ON Room.id = Visit.room_id`, group by `Room.id`, and use `COUNT(Visit.id)` so the null side of an unmatched row counts as zero.",
+        "label": "Q2",
+        "marks": 1,
+        "title": "",
+        "lecture": "Mock",
+        "difficulty": 2,
+        "source": "Original example"
+      }
+    ]
+  }
+]
